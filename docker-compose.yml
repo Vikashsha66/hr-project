@@ -1,0 +1,22 @@
+version: 2.5
+
+services:
+    frontend:
+       container_name: resume-shortilisting-app
+       build:
+           context: .
+           dockerfile: Dockerfile
+           restart: always
+           ports: 3000
+           environment:
+               - NODE_ENV=production
+               - PORT=3001:3000
+               - DATABASE_PATH: /usr/src/app/data/database/schema.sql
+           depends_on:
+               database:
+                   condition: service_healthy
+           volumes:
+                - sqlite_data: /usr/src/app/data
+           
+volumes:
+    sqlite_data:

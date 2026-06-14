@@ -1,0 +1,14 @@
+<div class="card panel-card"><div class="card-header"><h2 class="h5 mb-0"><%= title %></h2></div><div class="card-body p-4">
+  <form action="<%= action %>" method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label">Job Title *</label><input class="form-control" name="job_title" value="<%= job.job_title || '' %>" required maxlength="120"></div>
+    <div class="col-md-6"><label class="form-label">Department *</label><input class="form-control" name="department" value="<%= job.department || '' %>" required maxlength="100"></div>
+    <div class="col-md-6"><label class="form-label">Required Skills *</label><textarea class="form-control" name="required_skills" rows="3" required placeholder="Node.js, Express, SQL"><%= job.required_skills || '' %></textarea><div class="form-text">Separate skills using commas.</div></div>
+    <div class="col-md-6"><label class="form-label">Preferred Skills</label><textarea class="form-control" name="preferred_skills" rows="3" placeholder="Bootstrap, Git, Docker"><%= job.preferred_skills || '' %></textarea><div class="form-text">Optional skills add up to 15 points.</div></div>
+    <div class="col-md-3"><label class="form-label">Minimum Experience</label><div class="input-group"><input class="form-control" type="number" name="min_experience" value="<%= job.min_experience ?? 0 %>" min="0" max="50" step="0.5"><span class="input-group-text">years</span></div></div>
+    <div class="col-md-3"><label class="form-label">Shortlisting Score</label><div class="input-group"><input class="form-control" type="number" name="shortlist_score" value="<%= job.shortlist_score ?? 70 %>" min="0" max="100"><span class="input-group-text">%</span></div></div>
+    <div class="col-md-3"><label class="form-label">Required Education</label><input class="form-control" name="education" value="<%= job.education || '' %>" placeholder="MCA"></div>
+    <div class="col-md-3"><label class="form-label">Location</label><input class="form-control" name="location" value="<%= job.location || '' %>" placeholder="Local / Remote"></div>
+    <div class="col-12"><label class="form-label">Job Description *</label><textarea class="form-control" name="job_description" rows="7" required><%= job.job_description || '' %></textarea><div class="form-text">Relevant description keywords contribute 10 points to the score.</div></div>
+    <div class="col-12 d-flex gap-2"><button class="btn btn-primary"><%= submitLabel %></button><a class="btn btn-outline-secondary" href="/jobs">Cancel</a></div>
+  </form>
+</div></div>

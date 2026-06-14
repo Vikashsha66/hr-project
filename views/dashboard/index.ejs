@@ -1,0 +1,17 @@
+<div class="row g-3 mb-4">
+  <% const cards = [['Jobs', counts.jobs, 'primary'], ['Resumes', counts.resumes, 'info'], ['Shortlisted', counts.shortlisted, 'success'], ['Under Review', counts.review, 'warning'], ['Rejected', counts.rejected, 'danger']]; %>
+  <% cards.forEach(([label, value, color]) => { %><div class="col-6 col-md-4 col-xl"><div class="summary-card border-<%= color %>"><div class="summary-label"><%= label %></div><div class="summary-value"><%= value %></div></div></div><% }) %>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="/jobs/new">Add Job Opening</a><a class="btn btn-outline-primary" href="/resumes/upload">Upload Resumes</a><a class="btn btn-outline-secondary" href="/reports">View Reports</a></div>
+<div class="row g-4">
+  <div class="col-xl-7"><div class="card panel-card h-100"><div class="card-header d-flex justify-content-between"><h2 class="h5 mb-0">Recent Resume Uploads</h2><a href="/candidates">View all</a></div>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Candidate</th><th>Job</th><th>Score</th><th>Status</th></tr></thead><tbody>
+    <% if (!recentCandidates.length) { %><tr><td colspan="4" class="empty-state">No resumes uploaded yet.</td></tr><% } %>
+    <% recentCandidates.forEach(candidate => { const badge = candidate.status === 'Shortlisted' ? 'success' : candidate.status === 'Rejected' ? 'danger' : candidate.status === 'Interview Scheduled' ? 'primary' : 'warning'; %><tr><td><a href="/candidates/<%= candidate.id %>"><%= candidate.name %></a><div class="small text-secondary"><%= new Date(candidate.created_at).toLocaleDateString() %></div></td><td><%= candidate.job_title %></td><td><strong><%= candidate.final_score %>%</strong></td><td><span class="badge text-bg-<%= badge %>"><%= candidate.status %></span></td></tr><% }) %>
+    </tbody></table></div>
+  </div></div>
+  <div class="col-xl-5"><div class="card panel-card h-100"><div class="card-header d-flex justify-content-between"><h2 class="h5 mb-0">Recent Job Openings</h2><a href="/jobs">View all</a></div><div class="list-group list-group-flush">
+    <% if (!recentJobs.length) { %><div class="empty-state">No job openings created yet.</div><% } %>
+    <% recentJobs.forEach(job => { %><a class="list-group-item list-group-item-action p-3" href="/jobs/<%= job.id %>/candidates"><div class="d-flex justify-content-between"><strong><%= job.job_title %></strong><span class="badge text-bg-light"><%= job.candidate_count %> candidates</span></div><div class="small text-secondary"><%= job.department %> | <%= job.location || 'Location not specified' %></div></a><% }) %>
+  </div></div></div>
+</div>

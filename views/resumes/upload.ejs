@@ -1,0 +1,9 @@
+<div class="row g-4"><div class="col-xl-8"><div class="card panel-card"><div class="card-header"><h2 class="h5 mb-0">Upload and Score Resumes</h2></div><div class="card-body p-4">
+  <% if (!jobs.length) { %><div class="alert alert-warning">Create a job opening before uploading resumes. <a href="/jobs/new">Add a job</a></div><% } %>
+  <form action="/resumes/upload" method="post" enctype="multipart/form-data">
+    <div class="mb-4"><label class="form-label">Select Job Opening *</label><select class="form-select" name="job_id" required <%= !jobs.length ? 'disabled' : '' %>><option value="">Choose a job</option><% jobs.forEach(job => { %><option value="<%= job.id %>"><%= job.job_title %> - <%= job.department %></option><% }) %></select></div>
+    <div class="upload-zone mb-4"><label class="form-label d-block" for="resumes">Resume Files *</label><input class="form-control" id="resumes" name="resumes" type="file" accept=".pdf,.docx" multiple required <%= !jobs.length ? 'disabled' : '' %>><p class="text-secondary small mt-3 mb-0">Select up to 20 PDF or DOCX files. Maximum 10 MB per file.</p><div id="fileList" class="small mt-2"></div></div>
+    <button class="btn btn-primary" <%= !jobs.length ? 'disabled' : '' %>>Upload, Parse and Score</button>
+  </form>
+</div></div></div>
+<div class="col-xl-4"><div class="card panel-card"><div class="card-header"><h2 class="h5 mb-0">Scoring Weights</h2></div><div class="card-body"><div class="weight-row"><span>Required skills</span><strong>50%</strong></div><div class="weight-row"><span>Preferred skills</span><strong>15%</strong></div><div class="weight-row"><span>Experience</span><strong>15%</strong></div><div class="weight-row"><span>Education</span><strong>10%</strong></div><div class="weight-row"><span>Description keywords</span><strong>10%</strong></div><hr><p class="small text-secondary mb-0">Parsing and matching happen locally. Files and extracted text remain on this computer.</p></div></div></div></div>

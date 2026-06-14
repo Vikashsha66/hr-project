@@ -1,0 +1,13 @@
+<div class="card panel-card mb-4"><div class="card-body p-4"><div class="row align-items-center g-3">
+  <div class="col-lg"><h2 class="h4 mb-1"><%= job.job_title %></h2><p class="text-secondary mb-2"><%= job.department %> | <%= job.location || 'Location not specified' %></p><div><span class="badge text-bg-light me-1">Minimum <%= job.min_experience %> years</span><span class="badge text-bg-light">Shortlist at <%= job.shortlist_score %>%</span></div></div>
+  <div class="col-lg-auto"><a class="btn btn-primary" href="/resumes/upload">Upload More Resumes</a> <a class="btn btn-outline-secondary" href="/jobs/<%= job.id %>/edit">Edit Job</a></div>
+</div></div></div>
+<div class="card panel-card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Rank</th><th>Candidate</th><th>Experience</th><th>Matched Skills</th><th>Missing Skills</th><th>Score</th><th>Status</th></tr></thead><tbody>
+  <% if (!candidates.length) { %><tr><td colspan="7" class="empty-state">No resumes have been uploaded for this job.</td></tr><% } %>
+  <% candidates.forEach((candidate, index) => { const badge = candidate.status === 'Shortlisted' ? 'success' : candidate.status === 'Rejected' ? 'danger' : candidate.status === 'Interview Scheduled' ? 'primary' : 'warning'; %><tr>
+    <td><span class="rank-number"><%= index + 1 %></span></td><td><a href="/candidates/<%= candidate.id %>"><strong><%= candidate.name %></strong></a><div class="small text-secondary"><%= candidate.email || candidate.phone || 'Contact not detected' %></div></td>
+    <td><%= candidate.experience %> years</td><td class="skill-cell text-success"><%= candidate.matched_skills || 'None' %></td><td class="skill-cell text-danger"><%= candidate.missing_skills || 'None' %></td><td><strong><%= candidate.final_score %>%</strong></td><td><span class="badge text-bg-<%= badge %>"><%= candidate.status %></span></td>
+  </tr><% }) %>
+  </tbody>
+</table></div></div>

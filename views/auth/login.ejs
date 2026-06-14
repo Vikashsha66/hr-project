@@ -1,0 +1,14 @@
+<div class="auth-card card border-0 shadow-lg">
+  <div class="card-body p-4 p-md-5">
+    <div class="academic-mark">HR</div>
+    <h1 class="h3 text-center mt-3">Local HR Resume Shortlisting Portal</h1>
+    <p class="text-secondary text-center mb-4">Administrator sign in</p>
+    <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+    <form action="/login" method="post">
+      <div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" value="admin@example.com" required autofocus></div>
+      <div class="mb-4"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" value="admin123" required></div>
+      <button class="btn btn-primary w-100" type="submit">Sign In</button>
+    </form>
+    <div class="demo-credentials mt-4"><strong>Default login:</strong> admin@example.com / admin123</div>
+  </div>
+</div>

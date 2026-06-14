@@ -1,0 +1,15 @@
+<div class="d-flex justify-content-between align-items-center mb-3"><p class="text-secondary mb-0">Create and manage job requirements used by the scoring engine.</p><a class="btn btn-primary" href="/jobs/new">Add Job</a></div>
+<div class="card panel-card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Job Opening</th><th>Department</th><th>Requirements</th><th>Candidates</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
+  <tbody>
+  <% if (!jobs.length) { %><tr><td colspan="6" class="empty-state">No job openings found. Create the first job to begin uploading resumes.</td></tr><% } %>
+  <% jobs.forEach(job => { %><tr>
+    <td><strong><%= job.job_title %></strong><div class="small text-secondary"><%= job.location || 'Location not specified' %></div></td>
+    <td><%= job.department %></td>
+    <td><div class="text-truncate skills-preview"><%= job.required_skills %></div><small class="text-secondary"><%= job.min_experience %> years | threshold <%= job.shortlist_score %>%</small></td>
+    <td><a href="/jobs/<%= job.id %>/candidates"><%= job.candidate_count %></a></td>
+    <td><%= new Date(job.created_at).toLocaleDateString() %></td>
+    <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="/jobs/<%= job.id %>/candidates">Candidates</a> <a class="btn btn-sm btn-outline-secondary" href="/jobs/<%= job.id %>/edit">Edit</a> <form class="d-inline confirm-delete" action="/jobs/<%= job.id %>/delete" method="post"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+  </tr><% }) %>
+  </tbody>
+</table></div></div>
